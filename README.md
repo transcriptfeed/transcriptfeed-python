@@ -8,6 +8,7 @@ Official Python SDK (sync + async via `httpx`) for the [TranscriptFeed](https://
 - API Docs & OpenAPI 3.1: <https://transcriptfeed.com/docs>
 - Pricing: <https://transcriptfeed.com/pricing>
 - MCP Server Guide: <https://transcriptfeed.com/mcp-guide>
+- Dify Marketplace Plugin: <https://marketplace.dify.ai/plugin/transcriptfeed/transcriptfeed>
 
 > TranscriptFeed is an independent API service unaffiliated with Google LLC or YouTube.
 
@@ -19,7 +20,7 @@ Install directly from GitHub (`v0.1.0`) or via PyPI once published:
 pip install "git+https://github.com/transcriptfeed/transcriptfeed-python.git@v0.1.0"
 ```
 
-Requires Python 3.9+.
+Requires Python 3.10+.
 
 ## Quickstart (Sync & Async)
 
@@ -70,7 +71,7 @@ asyncio.run(main())
 - `get_comments()` — `GET /v1/youtube/comments` (`1 cr` live / `0.5 cr` cached; `0 cr` when comments disabled)
 - `list_monitors()`, `create_monitor()`, `get_monitor()`, `update_monitor()`, `delete_monitor()`, `test_monitor()`, `list_monitor_deliveries()`, `rotate_monitor_secret()` — `/v1/monitors` (Beta, `0.125 cr/poll`)
 
-Pass `auth_mode="x-api-key"` to send `X-API-Key` instead of `Authorization: Bearer`. Pass `idempotency_key="..."` on `get_transcript` and `batch_transcripts` for 24-hour idempotent replay.
+Pass `auth_mode="x-api-key"` to authenticate with `X-API-Key` (the default is `Authorization: Bearer`). Pass `idempotency_key="..."` on `get_transcript` and `batch_transcripts` for 24-hour idempotent replay.
 
 ## Error Handling
 
